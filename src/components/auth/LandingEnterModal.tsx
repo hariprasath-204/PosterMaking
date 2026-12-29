@@ -80,7 +80,7 @@ export function LandingEnterModal() {
                   : { opacity: 0, scale: 0.95, y: 10 }
               }
               transition={{ duration: 0.18, ease: "easeOut" }}
-              className="relative z-10 w-full max-w-md rounded-2xl border-2 border-ink/20 bg-paper p-6 shadow-[8px_8px_0px_0px_rgba(35,31,32,0.18)]"
+              className="relative z-10 max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border-2 border-ink/20 bg-paper p-5 shadow-[8px_8px_0px_0px_rgba(35,31,32,0.18)] sm:p-6"
             >
               {/* Marigold tape accent */}
               <div

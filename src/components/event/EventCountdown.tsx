@@ -105,11 +105,11 @@ export function EventCountdown({
         </span>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
         {units.map((u) => (
           <div
             key={u.label}
-            className="flex min-w-[3.25rem] flex-col items-center rounded-lg border border-ink/15 bg-mist/70 px-2.5 py-1.5"
+            className="flex min-w-[2.9rem] flex-col items-center rounded-lg border border-ink/15 bg-mist/70 px-2 py-1.5 sm:min-w-[3.4rem] sm:px-2.5"
           >
             <span className="font-display text-lg font-bold tabular-nums text-ink sm:text-xl">
               {u.value}

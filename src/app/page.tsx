@@ -32,7 +32,7 @@ async function LandingContent() {
         </div>
 
         {/* 4. Event Title (largest) */}
-        <h1 className="mt-4 font-display text-5xl font-extrabold tracking-tight text-ink sm:text-7xl lg:text-[5.25rem] lg:leading-none">
+        <h1 className="mt-4 break-words font-display text-4xl font-extrabold tracking-tight text-ink sm:text-7xl lg:text-[5.25rem] lg:leading-none">
           {event.name}
         </h1>
 

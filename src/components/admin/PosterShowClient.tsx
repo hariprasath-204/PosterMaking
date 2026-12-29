@@ -119,7 +119,7 @@ export function PosterShowClient({ posters }: { posters: PosterShowItem[] }) {
           </div>
 
           {/* Large poster panel */}
-          <div className="relative flex min-h-[26rem] items-center justify-center overflow-hidden bg-mist/25 p-4 sm:min-h-[34rem] sm:p-6">
+          <div className="relative flex min-h-[18rem] items-center justify-center overflow-hidden bg-mist/25 p-3 sm:min-h-[30rem] sm:p-6">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={current.rollNo}
