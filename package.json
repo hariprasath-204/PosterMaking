@@ -2,12 +2,6 @@
   "name": "poster",
   "version": "0.1.0",
   "private": true,
-  "engines": {
-    "node": "22.x"
-  },
-  "overrides": {
-    "jose": "5.9.6"
-  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -17,7 +11,7 @@
   "dependencies": {
     "exceljs": "^4.4.0",
     "firebase": "^13.5.1",
-    "firebase-admin": "^14.7.0",
+    "firebase-admin": "^12.7.0",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
     "lucide-react": "^1.96.0",
