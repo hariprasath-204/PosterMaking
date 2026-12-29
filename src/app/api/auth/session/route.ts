@@ -60,8 +60,13 @@ export async function POST(req: Request) {
     return res;
   } catch (err) {
     console.error("Session creation failed:", err);
+    const detail = err instanceof Error ? err.message : "";
     return NextResponse.json(
-      { error: "Could not verify your sign-in. Please check your credentials and try again." },
+      {
+        error: detail
+          ? `Could not verify your sign-in (${detail}).`
+          : "Could not verify your sign-in. Please check your credentials and try again.",
+      },
       { status: 401 }
     );
   }
