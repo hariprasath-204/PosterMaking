@@ -1,69 +1,77 @@
-import Image from "next/image";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { getEventData } from "@/lib/event/server";
+import { EventCountdown } from "@/components/event/EventCountdown";
+import { LandingEnterModal } from "@/components/auth/LandingEnterModal";
+import { PosterSheet } from "@/components/ui/PosterSheet";
+import { Skeleton } from "@/components/ui/Skeleton";
 
-export default function Home() {
+async function LandingContent() {
+  await connection();
+  const { event, serverNow } = await getEventData();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <PosterSheet className="w-full">
+      <div className="flex flex-col items-center px-3 py-2 sm:px-8 sm:py-4">
+        {/* 1. College */}
+        <p className="text-sm font-bold tracking-[0.1em] text-ink/90 uppercase sm:text-lg">
+          AYYA NADAR JANAKI AMMAL COLLEGE, SIVAKASI (AUTONOMOUS)
+        </p>
+
+        {/* 2. Department */}
+        <p className="mt-1 text-xs font-semibold tracking-[0.07em] text-ink/75 uppercase sm:text-base">
+          DEPARTMENT OF COMPUTER APPLICATIONS (UG AND PG)
+        </p>
+
+        {/* 3. Association */}
+        <div className="mt-3 inline-flex items-center gap-2.5 rounded-full border border-plum/20 bg-mist px-5 py-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-marigold" aria-hidden="true" />
+          <span className="text-sm font-bold tracking-wide text-plum sm:text-base">
+            Presented by SOFTECH ASSOCIATION
+          </span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* 4. Event Title (largest) */}
+        <h1 className="mt-4 font-display text-5xl font-extrabold tracking-tight text-ink sm:text-7xl lg:text-[5.25rem] lg:leading-none">
+          {event.name}
+        </h1>
+
+        {/* Live server-synced timer */}
+        <div className="mt-4">
+          <EventCountdown
+            openAt={event.openAt}
+            closeAt={event.closeAt}
+            serverNow={serverNow}
+            variant="landing"
+          />
         </div>
-      </main>
-    </div>
+
+        {/* 5. Enter button (opens popup modal) */}
+        <div className="mt-5">
+          <LandingEnterModal />
+        </div>
+      </div>
+    </PosterSheet>
+  );
+}
+
+export default function LandingPage() {
+  return (
+    <main className="flex w-full flex-1 flex-col items-center justify-center px-4 py-3 text-center sm:px-8 lg:px-12 sm:py-4">
+      <Suspense
+        fallback={
+          <PosterSheet className="w-full">
+            <div className="flex flex-col items-center space-y-4 py-8">
+              <Skeleton className="h-4 w-3/4" />
+              <Skeleton className="h-4 w-2/3" />
+              <Skeleton className="h-14 w-1/2" />
+              <Skeleton className="h-11 w-40" />
+            </div>
+          </PosterSheet>
+        }
+      >
+        <LandingContent />
+      </Suspense>
+    </main>
   );
 }

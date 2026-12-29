@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #FBF6EC;
+  --ink: #231F20;
+  --plum: #4A1F45;
+  --marigold: #E8A317;
+  --emerald: #1F7A5C;
+  --umber: #8A4B08;
+  --mist: #EDE4D6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-plum: var(--plum);
+  --color-marigold: var(--marigold);
+  --color-emerald: var(--emerald);
+  --color-umber: var(--umber);
+  --color-mist: var(--mist);
+
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html,
+  body {
+    background-color: var(--paper);
+    background-image: radial-gradient(rgba(35, 31, 32, 0.055) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: rgba(232, 163, 23, 0.28);
+    accent-color: var(--plum);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  /* Override browser default blue link without overriding Tailwind text-* utilities */
+  a {
+    color: var(--plum);
+    text-decoration-color: rgba(74, 31, 69, 0.35);
+  }
+
+  a:hover {
+    text-decoration-color: var(--plum);
+  }
+
+  ::selection {
+    background-color: var(--marigold);
+    color: var(--ink);
+  }
+
+  /* Override default blue focus ring: marigold with ink outline */
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--marigold);
+  }
+
+  /* Override browser autofill blue/yellow tint */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--paper) inset;
+    -webkit-text-fill-color: var(--ink);
+    caret-color: var(--ink);
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--plum);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Mist skeleton shimmer */
+@keyframes studio-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.studio-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--mist) 25%,
+    #F5EFE4 50%,
+    var(--mist) 75%
+  );
+  background-size: 200% 100%;
+  animation: studio-shimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-skeleton {
+    animation: none;
+  }
 }
