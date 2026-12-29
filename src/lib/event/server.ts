@@ -1,4 +1,3 @@
-import { connection } from "next/server";
 import { getAdminDb } from "@/lib/firebase/admin";
 import {
   computeEventStatus,
@@ -7,15 +6,26 @@ import {
   type EventStatus,
 } from "./time";
 
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<T>((_, reject) =>
+      setTimeout(() => reject(new Error("Firestore timeout")), ms)
+    ),
+  ]);
+}
+
 export async function getEventData(): Promise<{
   event: EventData;
   status: EventStatus;
   serverNow: number;
 }> {
-  await connection();
   const serverNow = Date.now();
   try {
-    const snap = await getAdminDb().collection("event").doc("main").get();
+    const snap = await withTimeout(
+      getAdminDb().collection("event").doc("main").get(),
+      4000
+    );
     if (!snap.exists) {
       return {
         event: DEFAULT_EVENT_DATA,
@@ -25,7 +35,10 @@ export async function getEventData(): Promise<{
     }
     const data = snap.data() ?? {};
     const event: EventData = {
-      name: typeof data.name === "string" && data.name.trim() ? data.name : "PosterVerse",
+      name:
+        typeof data.name === "string" && data.name.trim()
+          ? data.name
+          : "PosterVerse",
       theme: typeof data.theme === "string" ? data.theme : "",
       themeDescription:
         typeof data.themeDescription === "string" ? data.themeDescription : "",
@@ -41,7 +54,6 @@ export async function getEventData(): Promise<{
       serverNow,
     };
   } catch {
-    // Graceful fallback if Firebase Admin env vars are not yet configured
     return {
       event: DEFAULT_EVENT_DATA,
       status: "not_set",
